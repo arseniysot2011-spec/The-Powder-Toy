@@ -172,8 +172,8 @@ void ToolButton::Draw(const ui::Point& screenPos)
     int blockY = screenPos.Y + (Size.Y - blockHeight) / 2;
 
     auto textColour = totalColour < 544
-        ? 0xFFFFFF_rgb.WithAlpha(255)
-        : 0x000000_rgb.WithAlpha(255);
+        ? (0xFFFFFF_rgb).WithAlpha(255)
+        : (0x000000_rgb).WithAlpha(255);
 
     drawCompactLine(firstLine, blockY, textColour);
 
