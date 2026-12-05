@@ -73,6 +73,12 @@ jobs:
         shell: bash
         run: echo "JAVA_HOME_8_X64=$JAVA_HOME" >> "$GITHUB_ENV"
 
+      - name: Restore Java 17 for Android tools
+        shell: bash
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+
       - name: Prepare build settings
         id: prepare
         run: python ./.github/prepare.py
