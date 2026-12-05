@@ -128,6 +128,11 @@ private:
 	ui::Point selectPoint2;
 
 	ui::Point currentMouse;
+	int toolButtonScrollOffset = 0;
+	bool toolPanelTouchActive = false;
+	bool toolPanelDragging = false;
+	int toolPanelStartX = 0;
+	int toolPanelLastX = 0;
 	ui::Point mousePosition;
 
 	std::unique_ptr<VideoBuffer> placeSaveThumb;

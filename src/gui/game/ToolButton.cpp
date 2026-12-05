@@ -89,7 +89,11 @@ void ToolButton::Draw(const ui::Point& screenPos)
 
     auto drawCompactLine = [&](String const &line, int topY, RGBA colour)
     {
+        if (line.empty())
+            return;
+
         int naturalWidth = 0;
+        int glyphCount = static_cast<int>(line.size());
 
         for (auto ch : line)
         {
@@ -97,14 +101,20 @@ void ToolButton::Draw(const ui::Point& screenPos)
             naturalWidth += reader.GetWidth();
         }
 
-        if (line.empty())
-            return;
+        constexpr int letterSpacing = 1;
+        int availableWidth = Size.X - 4;
+        int gapsWidth = (glyphCount - 1) * letterSpacing;
 
-        int scale = 875;
-        if (naturalWidth > 0 && (naturalWidth * scale + 500) / 1000 > Size.X)
-            scale = std::max(1, Size.X * 1000 / naturalWidth);
+        int scale = 1000;
+        if (naturalWidth + gapsWidth > availableWidth && naturalWidth > 0)
+        {
+            int widthForGlyphs = availableWidth - gapsWidth;
+            if (widthForGlyphs < glyphCount)
+                widthForGlyphs = glyphCount;
+            scale = std::max(1, widthForGlyphs * 1000 / naturalWidth);
+        }
 
-        int totalWidth = 0;
+        int totalWidth = gapsWidth;
         for (auto ch : line)
         {
             FontReader reader(ch);
@@ -112,7 +122,6 @@ void ToolButton::Draw(const ui::Point& screenPos)
         }
 
         int cursorX = screenPos.X + (Size.X - totalWidth) / 2;
-        constexpr int textHeight = 10;
 
         for (auto ch : line)
         {
@@ -124,14 +133,12 @@ void ToolButton::Draw(const ui::Point& screenPos)
             for (auto &pixel : pixels)
                 pixel = reader.NextPixel();
 
-            for (int y = 0; y < textHeight; y++)
+            for (int y = 0; y < FONT_H; y++)
             {
-                int sourceY = y * FONT_H / textHeight;
-
                 for (int x = 0; x < targetWidth; x++)
                 {
                     int sourceX = x * sourceWidth / targetWidth;
-                    int coverage = pixels[sourceY * sourceWidth + sourceX];
+                    int coverage = pixels[y * sourceWidth + sourceX];
 
                     if (coverage)
                     {
@@ -144,7 +151,7 @@ void ToolButton::Draw(const ui::Point& screenPos)
                 }
             }
 
-            cursorX += targetWidth;
+            cursorX += targetWidth + letterSpacing;
         }
     };
 
@@ -166,8 +173,8 @@ void ToolButton::Draw(const ui::Point& screenPos)
             firstLine += ch;
     }
 
-    constexpr int textHeight = 10;
-    constexpr int lineGap = 1;
+    constexpr int textHeight = FONT_H;
+    constexpr int lineGap = 0;
     int blockHeight = splitLine ? textHeight * 2 + lineGap : textHeight;
     int blockY = screenPos.Y + (Size.Y - blockHeight) / 2;
 

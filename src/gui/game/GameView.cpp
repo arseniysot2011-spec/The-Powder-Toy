@@ -569,14 +569,14 @@ void GameView::NotifyActiveMenuToolListChanged(GameModel * sender)
 			tempTexture = static_cast<DecorationTool *>(tool)->GetIcon(tool->ToolID, Vec2(39, 21));
 
 		if (tempTexture)
-			tempButton = new ToolButton(ui::Point(currentX, YRES+1), ui::Point(45, 27), "", tool->Identifier, tool->Description);
+			tempButton = new ToolButton(ui::Point(currentX, YRES+1), ui::Point(43, 26), "", tool->Identifier, tool->Description);
 		else
-			tempButton = new ToolButton(ui::Point(currentX, YRES+1), ui::Point(45, 27), tool->Name, tool->Identifier, tool->Description);
+			tempButton = new ToolButton(ui::Point(currentX, YRES+1), ui::Point(43, 26), tool->Name, tool->Identifier, tool->Description);
 
-		tempButton->ClipRect = RectSized(Vec2(1, RES.Y + 1), Vec2(RES.X - 1, 27));
+		tempButton->ClipRect = RectSized(Vec2(1, RES.Y + 1), Vec2(RES.X - 1, 26));
 
 		//currentY -= 17;
-		currentX -= 46;
+		currentX -= 44;
 		tempButton->tool = tool;
 		tempButton->SetActionCallback({ [this, tempButton] {
 			auto *tool = tempButton->tool;
@@ -654,6 +654,7 @@ void GameView::NotifyActiveMenuToolListChanged(GameModel * sender)
 	if (sender->GetActiveMenu() != SC_DECO)
 		lastMenu = sender->GetActiveMenu();
 
+	toolButtonScrollOffset = 0;
 	updateToolButtonScroll();
 }
 
@@ -1031,77 +1032,83 @@ int GameView::Record(bool record)
 
 void GameView::updateToolButtonScroll()
 {
-	if (toolButtons.size())
-	{
-		int x = currentMouse.X;
-		int y = currentMouse.Y;
+        if (!toolButtons.empty())
+        {
+                int x = currentMouse.X;
+                int y = currentMouse.Y;
 
-		int offsetDelta = 0;
+                int newInitialX = WINDOWW - 69;
+                int totalWidth = (toolButtons[0]->Size.X + 1) * toolButtons.size();
 
-		int newInitialX = WINDOWW - 71;
-		int totalWidth = (toolButtons[0]->Size.X + 1) * toolButtons.size();
-		int scrollSize = (int)(((float)(XRES - BARSIZE))/((float)totalWidth) * ((float)XRES - BARSIZE));
+                int scrollSize = (int)(
+                        ((float)(XRES - BARSIZE) / (float)totalWidth) *
+                        (float)(XRES - BARSIZE)
+                );
 
-		if (scrollSize > XRES - 1)
-			scrollSize = XRES - 1;
-		
-		if (totalWidth > XRES - 15)
-		{			
-			int mouseX = x;
+                if (scrollSize > XRES - 1)
+                        scrollSize = XRES - 1;
+                if (scrollSize < 1)
+                        scrollSize = 1;
 
-			float overflow = 0;
-			float mouseLocation = 0;
+                int maxOffset = totalWidth - (XRES - BARSIZE);
+                if (maxOffset < 0)
+                        maxOffset = 0;
 
-			if (mouseX > XRES)
-				mouseX = XRES;
 
-			// if (mouseX < 15) // makes scrolling a little nicer at edges but apparently if you put hundreds of elements in a menu it makes the end not show ...
-			// 	mouseX = 15;
+                if (toolButtonScrollOffset < 0)
+                        toolButtonScrollOffset = 0;
+                if (toolButtonScrollOffset > maxOffset)
+                        toolButtonScrollOffset = maxOffset;
 
-			scrollBar->Visible = true;
+                if (totalWidth > XRES - 15)
+                {
+                        scrollBar->Visible = true;
 
-			scrollBar->Position.X = (int)(((float)mouseX / (float)XRES) * (float)(XRES - scrollSize)) + 1;
+                        float progress = maxOffset > 0
+                                ? (float)toolButtonScrollOffset / (float)maxOffset
+                                : 0.0f;
 
-			overflow = (float)(totalWidth - (XRES - BARSIZE));
-			mouseLocation = (float)(XRES - 3)/(float)((XRES - 2) - mouseX); // mouseLocation adjusted slightly in case you have 200 elements in one menu
+                        scrollBar->Position.X =
+                                (int)((1.0f - progress) * (float)(XRES - scrollSize)) + 1;
 
-			newInitialX += (int)(overflow/mouseLocation);
-		}
-		else
-		{
-			scrollBar->Visible = false;
-		}
+                        newInitialX += toolButtonScrollOffset;
+                }
+                else
+                {
+                        scrollBar->Visible = false;
+                        toolButtonScrollOffset = 0;
+                }
 
-		scrollBar->Size.X = scrollSize - 1;
+                scrollBar->Size.X = scrollSize - 1;
 
-		offsetDelta = toolButtons[0]->Position.X - newInitialX;
+                int offsetDelta = toolButtons[0]->Position.X - newInitialX;
 
-		for (auto *button : toolButtons)
-		{
-			button->Position.X -= offsetDelta;
-		}
+                for (auto *button : toolButtons)
+                        button->Position.X -= offsetDelta;
 
-		// Ensure that mouseLeave events are make their way to the buttons should they move from underneath the mouse pointer
-		if (toolButtons[0]->Position.Y < y && toolButtons[0]->Position.Y + toolButtons[0]->Size.Y > y)
-		{
-			for (auto *button : toolButtons)
-			{
-				auto inside = button->Position.X < x && button->Position.X + button->Size.X > x;
-				if (inside && !button->MouseInside)
-				{
-					button->MouseInside = true;
-					button->OnMouseEnter(x, y);
-				}
-				if (!inside && button->MouseInside)
-				{
-					button->MouseInside = false;
-					button->OnMouseLeave(x, y);
-				}
-			}
-		}
-	}
+                if (toolButtons[0]->Position.Y < y &&
+                    toolButtons[0]->Position.Y + toolButtons[0]->Size.Y > y)
+                {
+                        for (auto *button : toolButtons)
+                        {
+                                auto inside = button->Position.X < x &&
+                                        button->Position.X + button->Size.X > x;
+
+                                if (inside && !button->MouseInside)
+                                {
+                                        button->MouseInside = true;
+                                        button->OnMouseEnter(x, y);
+                                }
+
+                                if (!inside && button->MouseInside)
+                                {
+                                        button->MouseInside = false;
+                                        button->OnMouseLeave(x, y);
+                                }
+                        }
+                }
+        }
 }
-
 void GameView::OnMouseMove(int x, int y, int dx, int dy)
 {
 	bool newMouseInZoom = c->MouseInZoom(ui::Point(x, y));
@@ -1147,12 +1154,49 @@ void GameView::OnMouseMove(int x, int y, int dx, int dy)
 		delayedActiveMenu = -1;
 	}
 
+	if (toolPanelTouchActive)
+	{
+		int panelDeltaX = x - toolPanelLastX;
+
+		if (y >= YRES + 1 && y < YRES + 27)
+		{
+			if (!toolPanelDragging)
+			{
+				int totalDragX = x - toolPanelStartX;
+
+				if (totalDragX >= 6 || totalDragX <= -6)
+				{
+					toolPanelDragging = true;
+
+					for (auto *button : toolButtons)
+						button->MouseDownInside = false;
+
+					toolButtonScrollOffset -= totalDragX;
+				}
+			}
+			else
+			{
+				toolButtonScrollOffset -= panelDeltaX;
+			}
+		}
+
+		toolPanelLastX = x;
+	}
+
 	updateToolButtonScroll();
 }
 
 void GameView::OnMouseDown(int x, int y, unsigned button)
 {
 	currentMouse = ui::Point(x, y);
+	toolPanelTouchActive =
+		selectMode == SelectNone &&
+		!(zoomEnabled && !zoomCursorFixed) &&
+		x >= 0 && x < XRES &&
+		y >= YRES + 1 && y < YRES + 27;
+	toolPanelDragging = false;
+	toolPanelStartX = x;
+	toolPanelLastX = x;
 	if (altBehaviour && !shiftBehaviour && !ctrlBehaviour)
 		button = SDL_BUTTON_MIDDLE;
 	if  (!(zoomEnabled && !zoomCursorFixed))
@@ -1220,6 +1264,8 @@ Vec2<int> GameView::PlaceSavePos() const
 void GameView::OnMouseUp(int x, int y, unsigned button)
 {
 	currentMouse = ui::Point(x, y);
+	toolPanelTouchActive = false;
+	toolPanelDragging = false;
 	if (zoomEnabled && !zoomCursorFixed)
 	{
 		zoomCursorFixed = true;
