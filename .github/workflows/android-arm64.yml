@@ -32,23 +32,32 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK and NDK
         shell: bash
         run: |
           set -euo pipefail
 
-          SDKMANAGER="$(command -v sdkmanager)"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK_ROOT"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit 2>/dev/null || true)"
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ОШИБКА: sdkmanager не найден"
+            exit 1
+          fi
+
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          export PATH="$(dirname "$SDKMANAGER"):$PATH"
+
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
 
           "$SDKMANAGER" --install \
             "platforms;android-31" \
             "build-tools;35.0.0" \
             "ndk;27.2.12479018"
 
-          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_LATEST_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_LATEST_HOME=$SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
           test -f "$ANDROID_HOME/platforms/android-31/android.jar"
           test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
