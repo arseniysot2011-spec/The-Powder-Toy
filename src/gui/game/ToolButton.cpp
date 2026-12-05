@@ -16,7 +16,12 @@ ToolButton::ToolButton(ui::Point position, ui::Point size, String text, ByteStri
 	Appearance.BorderFavorite = ui::Colour(255, 255, 0);
 
 	//don't use "..." on elements that have long names
-	buttonDisplayText = ButtonText.Substr(0, 7);
+	bool hasHyphen = false;
+    for (auto ch : ButtonText)
+        if (ch == '-')
+            hasHyphen = true;
+
+    buttonDisplayText = hasHyphen ? ButtonText : ButtonText.Substr(0, 7);
 	Component::TextPosition(buttonDisplayText);
 }
 
@@ -81,66 +86,101 @@ void ToolButton::Draw(const ui::Point& screenPos)
 		g->BlendText(screenPos, 0xE068, Appearance.BorderFavorite);
 	}
 
-	auto drawCompactText = [&](RGBA colour)
-	{
-		constexpr int textHeight = FONT_H * 3 / 4;
-		int totalWidth = 0;
-		int characterCount = 0;
 
-		for (auto ch : buttonDisplayText)
-		{
-			FontReader reader(ch);
-			int width = std::max(1, (reader.GetWidth() * 3 + 3) / 4);
-			totalWidth += width;
-			characterCount++;
-		}
+    auto drawCompactLine = [&](String const &line, int topY, RGBA colour)
+    {
+        int naturalWidth = 0;
 
-		if (characterCount > 1)
-			totalWidth -= characterCount - 1;
+        for (auto ch : line)
+        {
+            FontReader reader(ch);
+            naturalWidth += reader.GetWidth();
+        }
 
-		int cursorX = screenPos.X + (Size.X - totalWidth) / 2;
-		int startY = screenPos.Y + (Size.Y - textHeight) / 2;
+        if (line.empty())
+            return;
 
-		for (auto ch : buttonDisplayText)
-		{
-			FontReader reader(ch);
-			int sourceWidth = reader.GetWidth();
-			int targetWidth = std::max(1, (sourceWidth * 3 + 3) / 4);
+        int scale = 875;
+        if (naturalWidth > 0 && (naturalWidth * scale + 500) / 1000 > Size.X)
+            scale = std::max(1, Size.X * 1000 / naturalWidth);
 
-			std::vector<int> pixels(sourceWidth * FONT_H);
-			for (auto &pixel : pixels)
-				pixel = reader.NextPixel();
+        int totalWidth = 0;
+        for (auto ch : line)
+        {
+            FontReader reader(ch);
+            totalWidth += std::max(1, (reader.GetWidth() * scale + 500) / 1000);
+        }
 
-			for (int y = 0; y < textHeight; y++)
-			{
-				int sourceY = y * FONT_H / textHeight;
+        int cursorX = screenPos.X + (Size.X - totalWidth) / 2;
+        constexpr int textHeight = 10;
 
-				for (int x = 0; x < targetWidth; x++)
-				{
-					int sourceX = x * sourceWidth / targetWidth;
-					int coverage = pixels[sourceY * sourceWidth + sourceX];
+        for (auto ch : line)
+        {
+            FontReader reader(ch);
+            int sourceWidth = reader.GetWidth();
+            int targetWidth = std::max(1, (sourceWidth * scale + 500) / 1000);
 
-					if (coverage)
-					{
-						int alpha = coverage == 1 ? 170 : coverage == 2 ? 225 : 255;
-						g->BlendPixel(
-							Vec2<int>{ cursorX + x, startY + y },
-							colour.NoAlpha().WithAlpha(alpha)
-						);
-					}
-				}
-			}
+            std::vector<int> pixels(sourceWidth * FONT_H);
+            for (auto &pixel : pixels)
+                pixel = reader.NextPixel();
 
-			cursorX += targetWidth - 1;
-		}
-	};
+            for (int y = 0; y < textHeight; y++)
+            {
+                int sourceY = y * FONT_H / textHeight;
 
-	if (totalColour < 544)
-		drawCompactText(0xFFFFFF_rgb .WithAlpha(255));
-	else
-		drawCompactText(0x000000_rgb .WithAlpha(255));
+                for (int x = 0; x < targetWidth; x++)
+                {
+                    int sourceX = x * sourceWidth / targetWidth;
+                    int coverage = pixels[sourceY * sourceWidth + sourceX];
 
-	if (ClipRect.size.X && ClipRect.size.Y)
+                    if (coverage)
+                    {
+                        int alpha = coverage == 1 ? 170 : coverage == 2 ? 225 : 255;
+                        g->BlendPixel(
+                            Vec2<int>{ cursorX + x, topY + y },
+                            colour.NoAlpha().WithAlpha(alpha)
+                        );
+                    }
+                }
+            }
+
+            cursorX += targetWidth;
+        }
+    };
+
+    String firstLine;
+    String secondLine;
+    bool splitLine = false;
+
+    for (auto ch : buttonDisplayText)
+    {
+        if (ch == '-' && !splitLine)
+        {
+            splitLine = true;
+            continue;
+        }
+
+        if (splitLine)
+            secondLine += ch;
+        else
+            firstLine += ch;
+    }
+
+    constexpr int textHeight = 10;
+    constexpr int lineGap = 1;
+    int blockHeight = splitLine ? textHeight * 2 + lineGap : textHeight;
+    int blockY = screenPos.Y + (Size.Y - blockHeight) / 2;
+
+    auto textColour = totalColour < 544
+        ? 0xFFFFFF_rgb.WithAlpha(255)
+        : 0x000000_rgb.WithAlpha(255);
+
+    drawCompactLine(firstLine, blockY, textColour);
+
+    if (splitLine)
+        drawCompactLine(secondLine, blockY + textHeight + lineGap, textColour);
+
+    if (ClipRect.size.X && ClipRect.size.Y)
 		g->SwapClipRect(rect); // apply old clip rect
 }
 
