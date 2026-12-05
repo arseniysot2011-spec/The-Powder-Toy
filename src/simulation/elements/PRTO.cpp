@@ -8,7 +8,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_PRTO()
 {
 	Identifier = "DEFAULT_PT_PRTO";
-	Name = "PRTO";
+	Name = ByteString("ПОРТ-ВЫХ").FromUtf8();
 	Colour = 0x0020EB_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SPECIAL;

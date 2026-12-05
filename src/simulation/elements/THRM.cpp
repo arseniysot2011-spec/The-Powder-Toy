@@ -3,7 +3,7 @@
 void Element::Element_THRM()
 {
 	Identifier = "DEFAULT_PT_THRM";
-	Name = "THRM";
+	Name = ByteString("ТЕРМИТ").FromUtf8();
 	Colour = 0xA08090_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

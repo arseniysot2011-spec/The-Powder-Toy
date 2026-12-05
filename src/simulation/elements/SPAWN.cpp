@@ -6,7 +6,7 @@ static void changeType(ELEMENT_CHANGETYPE_FUNC_ARGS);
 void Element::Element_SPAWN()
 {
 	Identifier = "DEFAULT_PT_SPAWN";
-	Name = "SPWN";
+	Name = ByteString("СТАРТ").FromUtf8();
 	Colour = 0xAAAAAA_rgb;
 	MenuVisible = 0;
 	MenuSection = SC_SOLIDS;

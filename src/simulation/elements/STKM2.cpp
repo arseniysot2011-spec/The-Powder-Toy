@@ -9,7 +9,7 @@ static void changeType(ELEMENT_CHANGETYPE_FUNC_ARGS);
 void Element::Element_STKM2()
 {
 	Identifier = "DEFAULT_PT_STKM2";
-	Name = "STK2";
+	Name = ByteString("СТИКМ2").FromUtf8();
 	Colour = 0x6464FF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SPECIAL;

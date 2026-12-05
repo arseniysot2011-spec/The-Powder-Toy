@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_BREC()
 {
 	Identifier = "DEFAULT_PT_BREC";
-	Name = "BREL";
+	Name = ByteString("ЭЛЕКТРО-Б").FromUtf8();
 	Colour = 0x707060_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

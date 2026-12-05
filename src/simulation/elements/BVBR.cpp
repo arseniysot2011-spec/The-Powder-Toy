@@ -4,7 +4,7 @@
 void Element::Element_BVBR()
 {
 	Identifier = "DEFAULT_PT_BVBR";
-	Name = "BVBR";
+	Name = ByteString("ВИБР-Б").FromUtf8();
 	Colour = 0x005000_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_NUCLEAR;

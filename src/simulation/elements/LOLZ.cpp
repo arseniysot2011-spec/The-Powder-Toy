@@ -4,7 +4,7 @@
 void Element::Element_LOLZ()
 {
 	Identifier = "DEFAULT_PT_LOLZ";
-	Name = "LOLZ";
+	Name = ByteString("ЛОЛЗ").FromUtf8();
 	Colour = 0x569212_rgb;
 	MenuVisible = 0;
 	MenuSection = SC_SPECIAL;

@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_CO2()
 {
 	Identifier = "DEFAULT_PT_CO2";
-	Name = "CO2";
+	Name = ByteString("СО2").FromUtf8();
 	Colour = 0x666666_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_GAS;

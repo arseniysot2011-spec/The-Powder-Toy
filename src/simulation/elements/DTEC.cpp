@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_DTEC()
 {
 	Identifier = "DEFAULT_PT_DTEC";
-	Name = "DTEC";
+	Name = ByteString("ДАТЧ").FromUtf8();
 	Colour = 0xFD9D18_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SENSOR;

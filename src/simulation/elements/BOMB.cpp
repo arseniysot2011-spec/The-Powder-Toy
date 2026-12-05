@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_BOMB()
 {
 	Identifier = "DEFAULT_PT_BOMB";
-	Name = "BOMB";
+	Name = ByteString("БОМБА").FromUtf8();
 	Colour = 0xFFF288_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

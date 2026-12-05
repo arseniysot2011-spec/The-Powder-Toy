@@ -7,7 +7,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_EMP()
 {
 	Identifier = "DEFAULT_PT_EMP";
-	Name = "EMP";
+	Name = ByteString("ЭМИ").FromUtf8();
 	Colour = 0x66AAFF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_ELEC;

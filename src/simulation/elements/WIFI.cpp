@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_WIFI()
 {
 	Identifier = "DEFAULT_PT_WIFI";
-	Name = "WIFI";
+	Name = ByteString("СВЯЗЬ").FromUtf8();
 	Colour = 0x40A060_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_ELEC;

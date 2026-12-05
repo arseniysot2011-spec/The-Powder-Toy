@@ -4,7 +4,7 @@
 void Element::Element_VIBR()
 {
 	Identifier = "DEFAULT_PT_VIBR";
-	Name = "VIBR";
+	Name = ByteString("ВИБРАН").FromUtf8();
 	Colour = 0x005000_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_NUCLEAR;

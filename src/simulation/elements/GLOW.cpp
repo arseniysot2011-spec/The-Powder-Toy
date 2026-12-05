@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_GLOW()
 {
 	Identifier = "DEFAULT_PT_GLOW";
-	Name = "GLOW";
+	Name = ByteString("СИЯНИЕ").FromUtf8();
 	Colour = 0x445464_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

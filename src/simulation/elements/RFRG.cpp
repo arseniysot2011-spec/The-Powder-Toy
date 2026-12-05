@@ -4,7 +4,7 @@
 void Element::Element_RFRG()
 {
 	Identifier = "DEFAULT_PT_RFRG";
-	Name = "RFRG";
+	Name = ByteString("ХЛАДАГЕНТ").FromUtf8();
 	Colour = 0x72D2D4_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_GAS;

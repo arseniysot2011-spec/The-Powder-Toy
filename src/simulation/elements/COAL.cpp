@@ -4,7 +4,7 @@
 void Element::Element_COAL()
 {
 	Identifier = "DEFAULT_PT_COAL";
-	Name = "COAL";
+	Name = ByteString("УГОЛЬ").FromUtf8();
 	Colour = 0x222222_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

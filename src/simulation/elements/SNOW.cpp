@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_SNOW()
 {
 	Identifier = "DEFAULT_PT_SNOW";
-	Name = "SNOW";
+	Name = ByteString("СНЕГ").FromUtf8();
 	Colour = 0xC0E0FF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

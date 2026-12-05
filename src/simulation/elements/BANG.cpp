@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_BANG()
 {
 	Identifier = "DEFAULT_PT_BANG";
-	Name = "TNT";
+	Name = ByteString("ТНТ").FromUtf8();
 	Colour = 0xC05050_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

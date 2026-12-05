@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_ICEI()
 {
 	Identifier = "DEFAULT_PT_ICEI";
-	Name = "ICE";
+	Name = ByteString("ЛЁД").FromUtf8();
 	Colour = 0xA0C0FF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

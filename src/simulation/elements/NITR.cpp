@@ -3,7 +3,7 @@
 void Element::Element_NITR()
 {
 	Identifier = "DEFAULT_PT_NITR";
-	Name = "NITR";
+	Name = ByteString("НИТРО").FromUtf8();
 	Colour = 0x20E010_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

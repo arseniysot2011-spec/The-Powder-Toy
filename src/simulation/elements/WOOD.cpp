@@ -7,7 +7,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_WOOD()
 {
 	Identifier = "DEFAULT_PT_WOOD";
-	Name = "WOOD";
+	Name = ByteString("ДЕРЕВО").FromUtf8();
 	Colour = 0xC0A040_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

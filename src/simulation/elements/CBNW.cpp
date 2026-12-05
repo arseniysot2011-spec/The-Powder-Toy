@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_CBNW()
 {
 	Identifier = "DEFAULT_PT_CBNW";
-	Name = "BUBW";
+	Name = ByteString("ГАЗВОД").FromUtf8();
 	Colour = 0x2030D0_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

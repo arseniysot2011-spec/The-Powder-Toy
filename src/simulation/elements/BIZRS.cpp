@@ -4,7 +4,7 @@
 void Element::Element_BIZRS()
 {
 	Identifier = "DEFAULT_PT_BIZRS";
-	Name = "BIZS";
+	Name = ByteString("БИЗТВ").FromUtf8();
 	Colour = 0x00E455_rgb;
 	MenuVisible = 0;
 	MenuSection = SC_SOLIDS;

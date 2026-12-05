@@ -3,7 +3,7 @@
 void Element::Element_PSTE()
 {
 	Identifier = "DEFAULT_PT_PSTE";
-	Name = "PSTE";
+	Name = ByteString("КОЛЛОИД").FromUtf8();
 	Colour = 0xAA99AA_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

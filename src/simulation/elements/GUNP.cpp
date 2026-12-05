@@ -3,7 +3,7 @@
 void Element::Element_GUNP()
 {
 	Identifier = "DEFAULT_PT_GUNP";
-	Name = "GUN";
+	Name = ByteString("ПОРОХ").FromUtf8();
 	Colour = 0xC0C0D0_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

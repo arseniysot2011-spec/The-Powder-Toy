@@ -3,7 +3,7 @@
 void Element::Element_DRIC()
 {
 	Identifier = "DEFAULT_PT_DRIC";
-	Name = "DRIC";
+	Name = ByteString("СУХЛЁД").FromUtf8();
 	Colour = 0xE0E0E0_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

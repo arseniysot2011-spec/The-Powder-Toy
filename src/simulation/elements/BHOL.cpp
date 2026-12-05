@@ -3,7 +3,7 @@
 void Element::Element_BHOL()
 {
 	Identifier = "DEFAULT_PT_BHOL";
-	Name = "VACU";
+	Name = ByteString("ВАКУУМ").FromUtf8();
 	Colour = 0x303030_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SPECIAL;

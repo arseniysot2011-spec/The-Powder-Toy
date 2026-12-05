@@ -3,7 +3,7 @@
 void Element::Element_OIL()
 {
 	Identifier = "DEFAULT_PT_OIL";
-	Name = "OIL";
+	Name = ByteString("НЕФТЬ").FromUtf8();
 	Colour = 0x404010_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

@@ -3,7 +3,7 @@
 void Element::Element_STNE()
 {
 	Identifier = "DEFAULT_PT_STNE";
-	Name = "STNE";
+	Name = ByteString("КАМЕНЬ").FromUtf8();
 	Colour = 0xA0A0A0_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

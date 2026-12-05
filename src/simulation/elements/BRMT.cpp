@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_BRMT()
 {
 	Identifier = "DEFAULT_PT_BRMT";
-	Name = "BRMT";
+	Name = ByteString("ЛОМ-МЕТ").FromUtf8();
 	Colour = 0x705060_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

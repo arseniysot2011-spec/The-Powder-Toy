@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_AMTR()
 {
 	Identifier = "DEFAULT_PT_AMTR";
-	Name = "AMTR";
+	Name = ByteString("АНТИМАТ").FromUtf8();
 	Colour = 0x808080_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_NUCLEAR;

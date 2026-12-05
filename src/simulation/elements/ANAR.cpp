@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_ANAR()
 {
 	Identifier = "DEFAULT_PT_ANAR";
-	Name = "ANAR";
+	Name = ByteString("АНТИВОЗД").FromUtf8();
 	Colour = 0xFFFFEE_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

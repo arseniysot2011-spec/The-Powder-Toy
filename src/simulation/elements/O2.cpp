@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_O2()
 {
 	Identifier = "DEFAULT_PT_O2";
-	Name = "OXYG";
+	Name = ByteString("КИСЛОРОД").FromUtf8();
 	Colour = 0x80A0FF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_GAS;

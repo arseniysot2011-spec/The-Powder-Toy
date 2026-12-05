@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_RPEL()
 {
 	Identifier = "DEFAULT_PT_RPEL";
-	Name = "RPEL";
+	Name = ByteString("РЕПЕЛЛ").FromUtf8();
 	Colour = 0x99CC00_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_FORCE;

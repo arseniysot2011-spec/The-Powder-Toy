@@ -3,7 +3,7 @@
 void Element::Element_LRBD()
 {
 	Identifier = "DEFAULT_PT_LRBD";
-	Name = "LRBD";
+	Name = ByteString("ЖИДКРУБ").FromUtf8();
 	Colour = 0xAAAAAA_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

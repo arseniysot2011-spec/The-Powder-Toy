@@ -7,7 +7,7 @@ static void create(ELEMENT_CREATE_FUNC_ARGS);
 void Element::Element_CLST()
 {
 	Identifier = "DEFAULT_PT_CLST";
-	Name = "CLST";
+	Name = ByteString("ГЛИНА").FromUtf8();
 	Colour = 0xE4A4A4_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWDERS;

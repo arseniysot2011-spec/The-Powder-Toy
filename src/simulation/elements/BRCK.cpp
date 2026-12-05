@@ -5,7 +5,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_BRCK()
 {
 	Identifier = "DEFAULT_PT_BRCK";
-	Name = "BRCK";
+	Name = ByteString("КИРПИЧ").FromUtf8();
 	Colour = 0x808080_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

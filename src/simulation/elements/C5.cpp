@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_C5()
 {
 	Identifier = "DEFAULT_PT_C5";
-	Name = "C-5";
+	Name = ByteString("С-5").FromUtf8();
 	Colour = 0x2050E0_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_EXPLOSIVE;

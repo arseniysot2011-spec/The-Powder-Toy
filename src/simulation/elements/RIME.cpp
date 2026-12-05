@@ -5,7 +5,7 @@ static int update(UPDATE_FUNC_ARGS);
 void Element::Element_RIME()
 {
 	Identifier = "DEFAULT_PT_RIME";
-	Name = "RIME";
+	Name = ByteString("ИНЕЙ").FromUtf8();
 	Colour = 0xCCCCCC_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

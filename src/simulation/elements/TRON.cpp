@@ -10,7 +10,7 @@ static int new_tronhead(Simulation * sim, int x, int y, int i, int direction);
 void Element::Element_TRON()
 {
 	Identifier = "DEFAULT_PT_TRON";
-	Name = "TRON";
+	Name = ByteString("ТРОН").FromUtf8();
 	Colour = 0xA9FF00_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SPECIAL;

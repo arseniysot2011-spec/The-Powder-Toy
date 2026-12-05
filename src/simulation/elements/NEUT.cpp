@@ -10,7 +10,7 @@ static int DeutExplosion(Simulation * sim, int n, int x, int y, float temp, int 
 void Element::Element_NEUT()
 {
 	Identifier = "DEFAULT_PT_NEUT";
-	Name = "NEUT";
+	Name = ByteString("НЕЙТР").FromUtf8();
 	Colour = 0x20E0FF_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_NUCLEAR;

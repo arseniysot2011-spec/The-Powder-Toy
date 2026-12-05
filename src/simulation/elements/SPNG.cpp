@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_SPNG()
 {
 	Identifier = "DEFAULT_PT_SPNG";
-	Name = "SPNG";
+	Name = ByteString("ГУБКА").FromUtf8();
 	Colour = 0xFFBE30_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_SOLIDS;

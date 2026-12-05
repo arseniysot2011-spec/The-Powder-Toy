@@ -4,7 +4,7 @@
 void Element::Element_PPIP()
 {
 	Identifier = "DEFAULT_PT_PPIP";
-	Name = "PPIP";
+	Name = ByteString("ЭЛТРУБ").FromUtf8();
 	Colour = 0x444466_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_POWERED;

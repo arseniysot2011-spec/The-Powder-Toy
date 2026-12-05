@@ -3,7 +3,7 @@
 void Element::Element_MWAX()
 {
 	Identifier = "DEFAULT_PT_MWAX";
-	Name = "MWAX";
+	Name = ByteString("ЖИДКВОСК").FromUtf8();
 	Colour = 0xE0E0AA_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

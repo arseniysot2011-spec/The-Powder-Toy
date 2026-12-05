@@ -6,7 +6,7 @@ static int graphics(GRAPHICS_FUNC_ARGS);
 void Element::Element_EMBR()
 {
 	Identifier = "DEFAULT_PT_EMBR";
-	Name = "EMBR";
+	Name = ByteString("ИСКРЫ").FromUtf8();
 	Colour = 0xFFF288_rgb;
 	MenuVisible = 0;
 	MenuSection = SC_EXPLOSIVE;

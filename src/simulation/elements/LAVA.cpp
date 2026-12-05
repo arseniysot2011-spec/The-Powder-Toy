@@ -7,7 +7,7 @@ static void create(ELEMENT_CREATE_FUNC_ARGS);
 void Element::Element_LAVA()
 {
 	Identifier = "DEFAULT_PT_LAVA";
-	Name = "LAVA";
+	Name = ByteString("ЛАВА").FromUtf8();
 	Colour = 0xE05010_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;

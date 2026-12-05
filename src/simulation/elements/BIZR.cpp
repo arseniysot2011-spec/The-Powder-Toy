@@ -4,7 +4,7 @@
 void Element::Element_BIZR()
 {
 	Identifier = "DEFAULT_PT_BIZR";
-	Name = "BIZR";
+	Name = ByteString("БИЗАР").FromUtf8();
 	Colour = 0x00FF77_rgb;
 	MenuVisible = 1;
 	MenuSection = SC_LIQUID;
