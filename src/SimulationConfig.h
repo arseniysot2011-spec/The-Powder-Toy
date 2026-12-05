@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <common/Vec2.h>
 
-constexpr int MENUSIZE = 40;
+constexpr int MENUSIZE = 50;
 constexpr int BARSIZE  = 17;
 
 constexpr float M_GRAV = 6.67300e-1f;
