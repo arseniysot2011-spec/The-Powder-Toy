@@ -29,7 +29,7 @@ void Element::Element_NBHL()
 	Weight = 100;
 
 	HeatConduct = 186;
-	Description = "Black hole, sucks in particles using gravity. (Requires Newtonian gravity)";
+	Description = ByteString("Чёрная дыра. Втягивает частицы с помощью гравитации. Требуется ньютоновская гравитация.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

@@ -34,7 +34,7 @@ void Element::Element_LIGH()
 	Weight = 100;
 
 	HeatConduct = 0;
-	Description = "Lightning. Change the brush size to set the size of the lightning.";
+	Description = ByteString("Молния. Размер молнии задаётся размером кисти.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

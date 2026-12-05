@@ -30,7 +30,7 @@ void Element::Element_INVIS()
 	Weight = 100;
 
 	HeatConduct = 164;
-	Description = "Invisible under pressure, allowing particles through.";
+	Description = ByteString("Становится невидимым под давлением и пропускает частицы.").FromUtf8();
 
 	Properties = TYPE_SOLID | PROP_NEUTPASS | PROP_PHOTPASS;
 

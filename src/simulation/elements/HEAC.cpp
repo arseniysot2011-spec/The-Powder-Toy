@@ -30,7 +30,7 @@ void Element::Element_HEAC()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Rapid heat conductor.";
+	Description = ByteString("Быстро проводит тепло.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

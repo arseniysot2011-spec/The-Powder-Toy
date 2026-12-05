@@ -30,7 +30,7 @@ void Element::Element_PSNS()
 
 	DefaultProperties.temp = 4.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Pressure sensor, creates a spark when the pressure is greater than its temperature.";
+	Description = ByteString("Датчик давления. Создаёт искру, когда давление превышает его температуру.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

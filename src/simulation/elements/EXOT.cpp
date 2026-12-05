@@ -31,7 +31,7 @@ void Element::Element_EXOT()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 250;
-	Description = "Exotic matter. Explodes with excess exposure to electrons. Has many other odd reactions.";
+	Description = ByteString("Экзотическая материя. Взрывается при сильном воздействии электронов и имеет множество необычных реакций.").FromUtf8();
 
 	Properties = TYPE_LIQUID|PROP_NEUTPASS;
 	CarriesTypeIn = 1U << FIELD_CTYPE;

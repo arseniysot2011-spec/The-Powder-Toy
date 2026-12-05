@@ -30,7 +30,7 @@ void Element::Element_RPEL()
 
 	DefaultProperties.temp = 20.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Repels or attracts particles based on its temperature.";
+	Description = ByteString("Отталкивает или притягивает частицы в зависимости от своей температуры.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

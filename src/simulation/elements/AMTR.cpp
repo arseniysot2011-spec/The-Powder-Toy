@@ -30,7 +30,7 @@ void Element::Element_AMTR()
 	Weight = 100;
 
 	HeatConduct = 70;
-	Description = "Anti-Matter, destroys a majority of particles.";
+	Description = ByteString("Антиматерия: уничтожает большинство частиц.").FromUtf8();
 
 	Properties = TYPE_GAS;
 

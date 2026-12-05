@@ -30,7 +30,7 @@ void Element::Element_LSNS()
 
 	DefaultProperties.temp = 4.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Life sensor, creates a spark when there's a nearby particle with a life higher than its temperature.";
+	Description = ByteString("Датчик жизни. Создаёт искру, если рядом есть частица, значение life которой выше её температуры.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

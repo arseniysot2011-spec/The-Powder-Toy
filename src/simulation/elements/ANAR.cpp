@@ -30,7 +30,7 @@ void Element::Element_ANAR()
 	Weight = 85;
 
 	HeatConduct = 70;
-	Description = "Anti-air. Very light gravity-defying dust. Burns cold instead of hot.";
+	Description = ByteString("Средство ПВО. Очень лёгкая пыль, не подчиняется гравитации. Горит без нагрева.").FromUtf8();
 
 	Properties = TYPE_PART;
 

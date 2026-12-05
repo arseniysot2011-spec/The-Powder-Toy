@@ -27,7 +27,7 @@ void Element::Element_OIL()
 	Weight = 20;
 
 	HeatConduct = 42;
-	Description = "Flammable, turns into GAS at low pressure or high temperature.";
+	Description = ByteString("Горючая жидкость. При низком давлении или высокой температуре превращается в GAS.").FromUtf8();
 
 	Properties = TYPE_LIQUID | PROP_NEUTPASS;
 

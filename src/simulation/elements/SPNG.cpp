@@ -30,7 +30,7 @@ void Element::Element_SPNG()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Sponge, absorbs water. Is not a moving solid.";
+	Description = ByteString("Губка. Поглощает воду. Не является подвижным твёрдым телом.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

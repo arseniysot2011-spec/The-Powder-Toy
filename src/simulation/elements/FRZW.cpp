@@ -30,7 +30,7 @@ void Element::Element_FRZW()
 
 	DefaultProperties.temp = 120.0f;
 	HeatConduct = 29;
-	Description = "Freeze water. Hybrid liquid formed when Freeze powder melts.";
+	Description = ByteString("Замороженная вода. Жидкость, образующаяся при плавлении порошка FRZZ.").FromUtf8();
 
 	Properties = TYPE_LIQUID | PROP_LIFE_DEC;
 

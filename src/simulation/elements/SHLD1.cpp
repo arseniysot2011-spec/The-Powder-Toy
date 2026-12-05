@@ -29,7 +29,7 @@ void Element::Element_SHLD1()
 	Weight = 100;
 
 	HeatConduct = 0;
-	Description = "Shield. Grows around spark, broken by pressure.";
+	Description = ByteString("Щит. Разрастается вокруг искры и разрушается под давлением.").FromUtf8();
 
 	Properties = TYPE_SOLID|PROP_LIFE_DEC;
 

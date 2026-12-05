@@ -27,7 +27,7 @@ void Element::Element_DMND()
 	Weight = 100;
 
 	HeatConduct = 186;
-	Description = "Diamond. Indestructible.";
+	Description = ByteString("Алмаз. Неуничтожим.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

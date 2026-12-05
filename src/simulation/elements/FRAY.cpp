@@ -30,7 +30,7 @@ void Element::Element_FRAY()
 
 	DefaultProperties.temp = 20.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Force Emitter. Pushes or pulls objects based on its temperature. Use like ARAY.";
+	Description = ByteString("Излучатель силы. Толкает или притягивает объекты в зависимости от температуры. Используйте как ARAY.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

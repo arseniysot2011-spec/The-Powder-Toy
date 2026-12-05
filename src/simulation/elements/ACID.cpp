@@ -31,7 +31,7 @@ void Element::Element_ACID()
 	Weight = 10;
 
 	HeatConduct = 34;
-	Description = "Dissolves almost everything.";
+	Description = ByteString("Растворяет почти всё.").FromUtf8();
 
 	Properties = TYPE_LIQUID|PROP_DEADLY;
 

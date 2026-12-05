@@ -28,7 +28,7 @@ void Element::Element_RFRG()
 	Weight = 1;
 
 	HeatConduct = 3;
-	Description = "Refrigerant. Heats up and liquefies under pressure.";
+	Description = ByteString("Хладагент. Нагревается и сжижается под давлением.").FromUtf8();
 
 	Properties = TYPE_GAS|PROP_DEADLY;
 

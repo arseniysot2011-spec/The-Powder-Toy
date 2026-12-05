@@ -29,7 +29,7 @@ void Element::Element_CO2()
 	Weight = 1;
 
 	HeatConduct = 88;
-	Description = "Carbon Dioxide. Heavy gas, drifts downwards. Carbonates water and turns to dry ice when cold.";
+	Description = ByteString("Углекислый газ. Тяжёлый газ, опускается вниз. Газирует воду и на холоде превращается в сухой лёд.").FromUtf8();
 
 	Properties = TYPE_GAS;
 

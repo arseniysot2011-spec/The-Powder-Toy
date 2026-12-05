@@ -28,7 +28,7 @@ void Element::Element_PSTS()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 29;
-	Description = "Solid form of PSTE.";
+	Description = ByteString("Твёрдая форма PSTE.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

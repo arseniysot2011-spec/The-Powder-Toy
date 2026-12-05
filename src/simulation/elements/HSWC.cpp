@@ -30,7 +30,7 @@ void Element::Element_HSWC()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Heat switch. Conducts heat only when activated.";
+	Description = ByteString("Тепловой переключатель. Проводит тепло только в активированном состоянии.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

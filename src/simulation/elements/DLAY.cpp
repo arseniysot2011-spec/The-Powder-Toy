@@ -31,7 +31,7 @@ void Element::Element_DLAY()
 
 	DefaultProperties.temp = 4.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Conducts with temperature-dependent delay. (use HEAT/COOL).";
+	Description = ByteString("Проводит ток с задержкой, зависящей от температуры. Используйте HEAT/COOL.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

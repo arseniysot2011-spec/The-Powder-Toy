@@ -30,7 +30,7 @@ void Element::Element_PVOD()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Powered VOID. When activated, destroys entering particles.";
+	Description = ByteString("Пустота с питанием. При активации уничтожает входящие частицы.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

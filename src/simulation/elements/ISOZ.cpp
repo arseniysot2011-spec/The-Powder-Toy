@@ -30,7 +30,7 @@ void Element::Element_ISOZ()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 29;
-	Description = "Isotope-Z. Radioactive liquid, decays into photons when touching PHOT or under negative pressure.";
+	Description = ByteString("Изотоп-Z. Радиоактивная жидкость, распадается на фотоны при контакте с PHOT или под отрицательным давлением.").FromUtf8();
 
 	Properties = TYPE_LIQUID | PROP_NEUTPENETRATE | PROP_PHOTPASS;
 

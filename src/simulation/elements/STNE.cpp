@@ -27,7 +27,7 @@ void Element::Element_STNE()
 	Weight = 90;
 
 	HeatConduct = 150;
-	Description = "Stone. Heavy particles, meltable.";
+	Description = ByteString("Камень. Тяжёлые частицы, которые можно расплавить.").FromUtf8();
 
 	Properties = TYPE_PART;
 

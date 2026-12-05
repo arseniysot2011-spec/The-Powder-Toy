@@ -31,7 +31,7 @@ void Element::Element_EMP()
 	Weight = 100;
 
 	HeatConduct = 121;
-	Description = "Electromagnetic pulse. Breaks activated electronics.";
+	Description = ByteString("Электромагнитный импульс. Выводит из строя активированную электронику.").FromUtf8();
 
 	Properties = TYPE_SOLID|PROP_LIFE_DEC;
 

@@ -28,7 +28,7 @@ void Element::Element_PSCN()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "P-Type Silicon, Will transfer current to any conductor. Enables powered materials.";
+	Description = ByteString("Кремний p-типа. Передаёт ток любому проводнику. Включает материалы с питанием.").FromUtf8();
 
 	Properties = TYPE_SOLID|PROP_CONDUCTS|PROP_LIFE_DEC;
 

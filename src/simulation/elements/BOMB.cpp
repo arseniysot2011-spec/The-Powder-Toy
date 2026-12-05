@@ -31,7 +31,7 @@ void Element::Element_BOMB()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 29;
-	Description = "Bomb. Explodes and destroys all surrounding particles when it touches something.";
+	Description = ByteString("Бомба. При соприкосновении с чем-либо взрывается и уничтожает все частицы вокруг.").FromUtf8();
 
 	Properties = TYPE_PART|PROP_SPARKSETTLE;
 

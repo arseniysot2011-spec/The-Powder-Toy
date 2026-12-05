@@ -28,7 +28,7 @@ void Element::Element_DUST()
 	Weight = 85;
 
 	HeatConduct = 70;
-	Description = "Very light dust. Flammable.";
+	Description = ByteString("Очень лёгкая пыль. Воспламеняется.").FromUtf8();
 
 	Properties = TYPE_PART;
 

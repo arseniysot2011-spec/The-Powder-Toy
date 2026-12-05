@@ -27,7 +27,7 @@ void Element::Element_VOID()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Hole, will drain away any particles.";
+	Description = ByteString("Дыра. Поглощает любые частицы.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

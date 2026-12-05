@@ -29,7 +29,7 @@ void Element::Element_PTCT()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "PTC Thermistor. Conducts with PSCN and NSCN, but only when cooled below 100C.";
+	Description = ByteString("Термистор PTC. Проводит ток с PSCN и NSCN только при охлаждении ниже 100 °C.").FromUtf8();
 
 	Properties = TYPE_SOLID|PROP_CONDUCTS|PROP_LIFE_DEC;
 

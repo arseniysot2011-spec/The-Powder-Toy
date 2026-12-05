@@ -29,7 +29,7 @@ void Element::Element_H2()
 	Weight = 1;
 
 	HeatConduct = 251;
-	Description = "Hydrogen. Combusts with OXYG to make WATR. Undergoes fusion at high temperature and pressure.";
+	Description = ByteString("Водород. Сгорает с OXYG, образуя WATR. При высокой температуре и давлении участвует в термоядерном синтезе.").FromUtf8();
 
 	Properties = TYPE_GAS | PROP_PHOTPASS;
 

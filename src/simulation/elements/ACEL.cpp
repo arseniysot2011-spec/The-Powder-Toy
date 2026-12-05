@@ -30,7 +30,7 @@ void Element::Element_ACEL()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Accelerator, speeds up nearby elements.";
+	Description = ByteString("Ускоритель: ускоряет находящиеся рядом элементы.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

@@ -30,7 +30,7 @@ void Element::Element_FRZZ()
 
 	DefaultProperties.temp = 253.15f;
 	HeatConduct = 46;
-	Description = "Freeze powder. When melted, forms ice that always cools. Spreads with regular water.";
+	Description = ByteString("Порошок для заморозки. При плавлении образует лёд, который всегда охлаждает. Распространяется при контакте с обычной водой.").FromUtf8();
 
 	Properties = TYPE_PART;
 

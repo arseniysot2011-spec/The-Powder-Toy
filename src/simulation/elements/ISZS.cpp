@@ -30,7 +30,7 @@ void Element::Element_ISZS()
 
 	DefaultProperties.temp = 140.00f;
 	HeatConduct = 251;
-	Description = "Solid form of ISOZ, slowly decays into PHOT.";
+	Description = ByteString("Твёрдая форма ISOZ, медленно распадается на фотоны.").FromUtf8();
 
 	Properties = TYPE_SOLID | PROP_PHOTPASS;
 

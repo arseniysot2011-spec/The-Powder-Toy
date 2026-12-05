@@ -28,7 +28,7 @@ void Element::Element_MWAX()
 
 	DefaultProperties.temp = R_TEMP + 28.0f + 273.15f;
 	HeatConduct = 44;
-	Description = "Liquid Wax. Hardens into WAX at 45 degrees.";
+	Description = ByteString("Жидкий воск. Затвердевает и превращается в WAX при 45 градусах.").FromUtf8();
 
 	Properties = TYPE_LIQUID;
 

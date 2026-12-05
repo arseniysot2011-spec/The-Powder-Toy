@@ -31,7 +31,7 @@ void Element::Element_CLST()
 	Weight = 55;
 
 	HeatConduct = 70;
-	Description = "Clay dust. Produces paste when mixed with water.";
+	Description = ByteString("Глиняная пыль. При смешивании с водой образует пасту.").FromUtf8();
 
 	Properties = TYPE_PART;
 

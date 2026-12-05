@@ -30,7 +30,7 @@ void Element::Element_MORT()
 
 	DefaultProperties.temp = R_TEMP + 4.0f + 273.15f;
 	HeatConduct = 60;
-	Description = "Steam Train.";
+	Description = ByteString("Паровой поезд.").FromUtf8();
 
 	Properties = TYPE_GAS;
 

@@ -29,7 +29,7 @@ void Element::Element_TSNS()
 	Weight = 100;
 
 	HeatConduct = 0;
-	Description = "Temperature sensor, creates a spark when there's a nearby particle with a greater temperature.";
+	Description = ByteString("Датчик температуры. Создаёт искру, если рядом есть частица с более высокой температурой.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

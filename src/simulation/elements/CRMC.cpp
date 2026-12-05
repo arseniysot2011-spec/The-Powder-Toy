@@ -31,7 +31,7 @@ void Element::Element_CRMC()
 	Weight = 100;
 
 	HeatConduct = 35;
-	Description = "Ceramic. Gets stronger under pressure.";
+	Description = ByteString("Керамика. Становится прочнее под давлением.").FromUtf8();
 
 	Properties = TYPE_SOLID | PROP_NEUTPASS;
 

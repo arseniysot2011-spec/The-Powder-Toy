@@ -28,7 +28,7 @@ void Element::Element_BIZR()
 	Weight = 30;
 
 	HeatConduct = 29;
-	Description = "Bizarre... contradicts the normal state changes. Paints other elements with its deco color.";
+	Description = ByteString("Странное вещество: нарушает обычные переходы состояний. Окрашивает другие элементы в свой декоративный цвет.").FromUtf8();
 
 	Properties = TYPE_LIQUID;
 

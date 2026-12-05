@@ -29,7 +29,7 @@ void Element::Element_BCOL()
 	Weight = 90;
 
 	HeatConduct = 150;
-	Description = "Broken Coal. Heavy particles, burns slowly.";
+	Description = ByteString("Обломки угля. Тяжёлые частицы, медленно горят.").FromUtf8();
 
 	Properties = TYPE_PART;
 

@@ -30,7 +30,7 @@ void Element::Element_VSNS()
 
 	DefaultProperties.temp = 4.0f + 273.15f;
 	HeatConduct = 0;
-	Description = "Velocity sensor, creates a spark when there's a nearby particle with velocity higher than its temperature.";
+	Description = ByteString("Датчик скорости. Создаёт искру, если рядом есть частица со скоростью выше его температуры.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

@@ -27,7 +27,7 @@ void Element::Element_GUNP()
 	Weight = 85;
 
 	HeatConduct = 97;
-	Description = "Gunpowder. Light dust, explodes on contact with fire or spark.";
+	Description = ByteString("Порох. Лёгкая пыль, взрывается при контакте с огнём или искрой.").FromUtf8();
 
 	Properties = TYPE_PART;
 

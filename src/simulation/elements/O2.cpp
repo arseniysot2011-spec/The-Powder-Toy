@@ -29,7 +29,7 @@ void Element::Element_O2()
 	Weight = 1;
 
 	HeatConduct = 70;
-	Description = "Oxygen gas. Ignites easily.";
+	Description = ByteString("Кислород. Легко воспламеняется.").FromUtf8();
 
 	Properties = TYPE_GAS;
 

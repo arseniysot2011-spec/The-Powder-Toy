@@ -31,7 +31,7 @@ void Element::Element_URAN()
 
 	DefaultProperties.temp = R_TEMP + 30.0f + 273.15f;
 	HeatConduct = 251;
-	Description = "Uranium. Heavy particles. Generates heat under pressure.";
+	Description = ByteString("Уран. Тяжёлые частицы. Выделяет тепло под давлением.").FromUtf8();
 
 	Properties = TYPE_PART | PROP_RADIOACTIVE;
 

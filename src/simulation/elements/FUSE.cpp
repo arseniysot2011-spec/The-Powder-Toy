@@ -29,7 +29,7 @@ void Element::Element_FUSE()
 	Weight = 100;
 
 	HeatConduct = 200;
-	Description = "Burns slowly. Ignites at very high temperatures or when sparked.";
+	Description = ByteString("Медленно горит. Воспламеняется при очень высокой температуре или от искры.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

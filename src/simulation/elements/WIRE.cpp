@@ -30,7 +30,7 @@ void Element::Element_WIRE()
 	Weight = 100;
 
 	HeatConduct = 250;
-	Description = "WireWorld wires, conducts based on a set of GOL-like rules.";
+	Description = ByteString("Провода мира WireWorld. Проводят ток по заданным правилам, похожим на правила игры «Жизнь».").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

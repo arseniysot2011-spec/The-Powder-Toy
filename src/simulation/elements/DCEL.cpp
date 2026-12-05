@@ -30,7 +30,7 @@ void Element::Element_DCEL()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "Decelerator, slows down nearby elements.";
+	Description = ByteString("Замедлитель: замедляет находящиеся рядом элементы.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

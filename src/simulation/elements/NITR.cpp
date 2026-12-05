@@ -28,7 +28,7 @@ void Element::Element_NITR()
 	Weight = 23;
 
 	HeatConduct = 50;
-	Description = "Nitroglycerin. Pressure sensitive explosive. Mix with CLST to make TNT.";
+	Description = ByteString("Нитроглицерин. Взрывчатка, чувствительная к давлению. Смешайте с CLST, чтобы получить TNT.").FromUtf8();
 
 	Properties = TYPE_LIQUID;
 

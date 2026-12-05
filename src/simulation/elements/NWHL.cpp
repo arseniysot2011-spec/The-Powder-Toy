@@ -29,7 +29,7 @@ void Element::Element_NWHL()
 	Weight = 100;
 
 	HeatConduct = 186;
-	Description = "White hole, pushes away other particles with gravity. (Requires Newtonian gravity)";
+	Description = ByteString("Белая дыра. Отталкивает другие частицы гравитацией. Требуется ньютоновская гравитация.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

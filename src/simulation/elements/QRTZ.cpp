@@ -30,7 +30,7 @@ void Element::Element_QRTZ()
 	Weight = 100;
 
 	HeatConduct = 3;
-	Description = "Quartz, breakable mineral. Conducts but becomes brittle when cold. Scatters photons.";
+	Description = ByteString("Кварц — разрушаемый минерал. Проводит ток, но становится хрупким на холоде. Рассеивает фотоны.").FromUtf8();
 
 	Properties = TYPE_SOLID | PROP_PHOTPASS | PROP_HOT_GLOW | PROP_LIFE_DEC;
 

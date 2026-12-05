@@ -32,7 +32,7 @@ void Element::Element_DEUT()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 251;
-	Description = "Deuterium oxide. Gets more concentrated when cold, explodes with neutrons or protons.";
+	Description = ByteString("Тяжёлая вода. На холоде становится более концентрированной; взрывается при воздействии нейтронов или протонов.").FromUtf8();
 
 	Properties = TYPE_LIQUID|PROP_NEUTPASS;
 

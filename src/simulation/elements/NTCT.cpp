@@ -28,7 +28,7 @@ void Element::Element_NTCT()
 	Weight = 100;
 
 	HeatConduct = 251;
-	Description = "NTC Thermistor. Conducts with PSCN and NSCN, but only when heated above 100C.";
+	Description = ByteString("Термистор NTC. Проводит ток с PSCN и NSCN только при нагреве выше 100 °C.").FromUtf8();
 
 	Properties = TYPE_SOLID|PROP_CONDUCTS|PROP_LIFE_DEC;
 

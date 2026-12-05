@@ -29,7 +29,7 @@ void Element::Element_CAUS()
 	Weight = 1;
 
 	HeatConduct = 70;
-	Description = "Caustic Gas, acts like ACID.";
+	Description = ByteString("Едкий газ, действует подобно кислоте.").FromUtf8();
 
 	Properties = TYPE_GAS|PROP_DEADLY;
 

@@ -29,7 +29,7 @@ void Element::Element_YEST()
 	Weight = 80;
 
 	HeatConduct = 70;
-	Description = "Yeast, grows when warm (~37C).";
+	Description = ByteString("Дрожжи, растут в тепле (около 37 °C).").FromUtf8();
 
 	Properties = TYPE_PART;
 

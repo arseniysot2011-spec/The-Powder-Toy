@@ -28,7 +28,7 @@ void Element::Element_LNTG()
 
 	DefaultProperties.temp = 70.15f;
 	HeatConduct = 70;
-	Description = "Liquid Nitrogen. Very cold, disappears whenever it touches anything warmer.";
+	Description = ByteString("Жидкий азот. Очень холодный; исчезает при контакте с любым более тёплым объектом.").FromUtf8();
 
 	Properties = TYPE_LIQUID;
 

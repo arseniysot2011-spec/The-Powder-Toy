@@ -31,7 +31,7 @@ void Element::Element_GEL()
 
 	DefaultProperties.temp = R_TEMP - 2.0f + 273.15f;
 	HeatConduct = 29;
-	Description = "A liquid with variable viscosity and heat conductivity. Absorbs water.";
+	Description = ByteString("Жидкость с изменяемой вязкостью и теплопроводностью. Поглощает воду.").FromUtf8();
 
 	Properties = TYPE_LIQUID|PROP_LIFE_DEC|PROP_NEUTPENETRATE;
 

@@ -30,7 +30,7 @@ void Element::Element_SPAWN()
 	Weight = 100;
 
 	HeatConduct = 0;
-	Description = "STKM spawn point.";
+	Description = ByteString("Точка появления STKM.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 

@@ -31,7 +31,7 @@ void Element::Element_PUMP()
 
 	DefaultProperties.temp = 273.15f;
 	HeatConduct = 0;
-	Description = "Pressure pump. Changes pressure to its temp when activated. (use HEAT/COOL).";
+	Description = ByteString("Насос давления. При активации устанавливает давление на значение своей температуры. Используйте HEAT/COOL.").FromUtf8();
 
 	Properties = TYPE_SOLID;
 
