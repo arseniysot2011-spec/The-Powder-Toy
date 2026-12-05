@@ -1,5 +1,8 @@
 #include "ToolButton.h"
 #include "graphics/Graphics.h"
+#include "graphics/FontReader.h"
+#include <algorithm>
+#include <vector>
 #include "graphics/VideoBuffer.h"
 #include "Favorite.h"
 #include <SDL.h>
@@ -78,14 +81,64 @@ void ToolButton::Draw(const ui::Point& screenPos)
 		g->BlendText(screenPos, 0xE068, Appearance.BorderFavorite);
 	}
 
-	if (totalColour<544)
+	auto drawCompactText = [&](RGBA colour)
 	{
-		g->BlendText(screenPos + textPosition, buttonDisplayText, 0xFFFFFF_rgb .WithAlpha(255));
-	}
+		constexpr int textHeight = FONT_H * 3 / 4;
+		int totalWidth = 0;
+		int characterCount = 0;
+
+		for (auto ch : buttonDisplayText)
+		{
+			FontReader reader(ch);
+			int width = std::max(1, (reader.GetWidth() * 3 + 3) / 4);
+			totalWidth += width;
+			characterCount++;
+		}
+
+		if (characterCount > 1)
+			totalWidth -= characterCount - 1;
+
+		int cursorX = screenPos.X + (Size.X - totalWidth) / 2;
+		int startY = screenPos.Y + (Size.Y - textHeight) / 2;
+
+		for (auto ch : buttonDisplayText)
+		{
+			FontReader reader(ch);
+			int sourceWidth = reader.GetWidth();
+			int targetWidth = std::max(1, (sourceWidth * 3 + 3) / 4);
+
+			std::vector<int> pixels(sourceWidth * FONT_H);
+			for (auto &pixel : pixels)
+				pixel = reader.NextPixel();
+
+			for (int y = 0; y < textHeight; y++)
+			{
+				int sourceY = y * FONT_H / textHeight;
+
+				for (int x = 0; x < targetWidth; x++)
+				{
+					int sourceX = x * sourceWidth / targetWidth;
+					int coverage = pixels[sourceY * sourceWidth + sourceX];
+
+					if (coverage)
+					{
+						int alpha = coverage == 1 ? 170 : coverage == 2 ? 225 : 255;
+						g->BlendPixel(
+							Vec2<int>{ cursorX + x, startY + y },
+							colour.NoAlpha().WithAlpha(alpha)
+						);
+					}
+				}
+			}
+
+			cursorX += targetWidth - 1;
+		}
+	};
+
+	if (totalColour < 544)
+		drawCompactText(0xFFFFFF_rgb .WithAlpha(255));
 	else
-	{
-		g->BlendText(screenPos + textPosition, buttonDisplayText, 0x000000_rgb .WithAlpha(255));
-	}
+		drawCompactText(0x000000_rgb .WithAlpha(255));
 
 	if (ClipRect.size.X && ClipRect.size.Y)
 		g->SwapClipRect(rect); // apply old clip rect
